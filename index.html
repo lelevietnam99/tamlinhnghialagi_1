@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Học Tiếng Anh Qua Bài Giảng - Tâm Linh Nghĩa Là Gì</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Nunito:wght@400;600;700&display=swap');
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: #f7f3e9;
+            color: #3e3a35;
+            line-height: 1.8;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            border-top: 6px solid #8e9e7b;
+        }
+
+        h1 {
+            font-family: 'Lora', serif;
+            color: #4a5c3e;
+            text-align: center;
+            font-size: 2em;
+            margin-bottom: 5px;
+        }
+
+        .source {
+            text-align: center;
+            font-style: italic;
+            color: #7f8c8d;
+            margin-bottom: 30px;
+            font-size: 0.95em;
+        }
+
+        .section-title {
+            font-family: 'Lora', serif;
+            font-size: 1.3em;
+            color: #c0392b;
+            border-bottom: 2px solid #ecf0f1;
+            padding-bottom: 8px;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+
+        .text-content {
+            font-size: 1.1em;
+            text-align: justify;
+            background-color: #fafafa;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #bdc3c7;
+        }
+
+        /* Nút Toggle */
+        .btn-toggle {
+            display: block;
+            width: 100%;
+            background-color: #8e9e7b;
+            color: white;
+            border: none;
+            padding: 15px;
+            margin: 20px 0 10px 0;
+            font-size: 1.1em;
+            font-weight: bold;
+            font-family: 'Nunito', sans-serif;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            text-align: left;
+            position: relative;
+        }
+
+        .btn-toggle:hover {
+            background-color: #6d7b5d;
+        }
+
+        .btn-toggle::after {
+            content: '▼';
+            position: absolute;
+            right: 20px;
+            font-size: 0.8em;
+            transition: transform 0.3s;
+        }
+
+        .btn-toggle.active {
+            background-color: #c0392b;
+        }
+
+        .btn-toggle.active::after {
+            transform: rotate(180deg);
+        }
+
+        /* Nút Phát Âm (Loa) */
+        .btn-speak {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1.2em;
+            margin-right: 8px;
+            padding: 0;
+            transition: transform 0.2s ease;
+            vertical-align: middle;
+        }
+
+        .btn-speak:hover {
+            transform: scale(1.2);
+        }
+
+        .btn-speak:active {
+            transform: scale(0.9);
+        }
+
+        /* Phần nội dung ẩn */
+        .hidden-content {
+            display: none;
+            padding: 20px;
+            background-color: #fff;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            animation: fadeIn 0.4s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .vocab-list, .grammar-list {
+            list-style-type: none;
+            padding-left: 0;
+        }
+
+        .vocab-list li, .grammar-list li {
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px dashed #ecf0f1;
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .vocab-list li:last-child, .grammar-list li:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .vocab-content {
+            flex-grow: 1;
+        }
+
+        .vocab-word {
+            font-weight: bold;
+            color: #2980b9;
+            font-size: 1.1em;
+        }
+
+        .vocab-ipa {
+            color: #d35400; 
+            font-family: 'Arial', sans-serif; 
+            margin: 0 6px;
+            font-size: 1.05em;
+        }
+
+        .vocab-type {
+            font-style: italic;
+            color: #7f8c8d;
+            font-size: 0.9em;
+        }
+
+        .grammar-structure {
+            font-weight: bold;
+            color: #8e44ad;
+            font-size: 1.1em;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .example-box {
+            background-color: #f1f8e9;
+            padding: 12px 15px;
+            border-left: 3px solid #8bc34a;
+            margin-top: 8px;
+            border-radius: 0 4px 4px 0;
+            font-size: 0.95em;
+        }
+        
+        .example-en {
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .example-vi {
+            color: #555;
+            font-style: italic;
+            display: block;
+            margin-top: 6px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="source">(Trích bài giảng: “Tâm linh nghĩa là gì” - TT.TS. Thích Chân Quang - 54:02-55:17)</div>
+
+    <div class="section-title">Nội dung Tiếng Việt</div>
+    <div class="text-content">
+        “Có người đó đưa họ ra ánh sáng, ánh sáng tràn ngập, bắt đầu họ mới thấy chói mắt rồi mới thấy ồ, bầu trời mây bay, trăng sao, rồi ánh sáng, cây cỏ chim muông, đất trời thênh thang rộng rãi, thì mới hiểu à, té ra bao nhiêu năm qua, mình sống trong hầm tối dưới lòng đất. Thì ta cũng vậy, chúng ta là phàm phu, bao nhiêu năm mình sống trong tăm tối của lòng đất, chứ chưa ra được cửa hang, nhưng vì mình tin vì cái phúc duyên gì đó từ đời trước, mình tin rằng, ngoài cái hầm này, thực sự có một bầu trời rất lớn.<br><br>
+        
+        Và ta ráng tu, ta ráng đi chùa, lễ Phật, nghe Quý Thầy, Quý Cô giảng dạy, thực hành thiền định, làm bao nhiêu công đức lành, thì cứ kiên nhẫn như vậy, chịu khó từng chút như vậy, dằn bớt, kiềm chế những điều xấu như vậy, thì mười năm, hai mươi năm, ba mươi năm, đến bốn mươi năm, một chốc nào đó bỗng ta bừng sáng lên, ta bước ra khỏi hầm tối, thì lúc đó ta khóc òa, vì sung sướng, đây mới là chỗ đi về, đây mới là bến bờ an vui, đây mới là sự giác ngộ, đây mới là tâm linh, thì trong ai cũng có hết, nhưng mà ta chưa mở ra được, nha.”
+    </div>
+
+    <button class="btn-toggle" onclick="toggleSection('english-translation')">📖 Hiển thị Bản dịch Tiếng Anh (English Translation)</button>
+    <div id="english-translation" class="hidden-content">
+        <div class="text-content" style="border-left-color: #3498db; font-family: 'Lora', serif; font-size: 1.15em;">
+            "Someone brings them out into the light; the light overflows. At first, their eyes are dazzled, then they see, 'Oh, the sky with flying clouds, the moon and stars, the light, the trees, grass, birds, and beasts, the vast and spacious earth and sky.' Then they understand, 'Ah, it turns out that for so many years, we have been living in a dark tunnel underground.' We are the same; we are ordinary beings, living for so many years in the darkness of the earth, not yet able to exit the cave. But because we believe, due to some karmic blessing from a past life, we believe that outside this tunnel, there is truly a massive sky.<br><br>
+
+            And we strive to practice, we strive to go to the temple, pay respects to the Buddha, listen to the teachings of the Monks and Nuns, practice meditation, and accumulate so many good merits. Just be patient like that, endure hardships little by little like that, suppress and restrain the bad things like that, then ten years, twenty years, thirty years, up to forty years... at some moment, we will suddenly light up, we will step out of the dark tunnel. At that moment, we will burst into tears out of joy. This is the true destination to return to, this is the true shore of peace and joy, this is true enlightenment, this is true spirituality. It is present in everyone, but we haven't been able to unlock it yet."
+        </div>
+    </div>
+
+    <button class="btn-toggle" onclick="toggleSection('vocabulary')">📝 Hiển thị Từ vựng (Vocabulary & Pronunciation)</button>
+    <div id="vocabulary" class="hidden-content">
+        <ul class="vocab-list">
+            <li>
+                <button class="btn-speak" onclick="speakText('Dazzled')" title="Nghe phát âm">🔊</button>
+                <div class="vocab-content">
+                    <span class="vocab-word">Dazzled</span> <span class="vocab-ipa">/ˈdæzld/</span> <span class="vocab-type">(adj)</span>: Bị chói mắt, lóa mắt.
+                </div>
+            </li>
+            <li>
+                <button class="btn-speak" onclick="speakText('Spacious')" title="Nghe phát âm">🔊</button>
+                <div class="vocab-content">
+                    <span class="vocab-word">Vast and spacious</span> <span class="vocab-ipa">/væst ænd ˈspeɪʃəs/</span> <span class="vocab-type">(adj)</span>: Thênh thang, rộng rãi, bao la.
+                </div>
+            </li>
+            <li>
+                <button class="btn-speak" onclick="speakText('Ordinary beings')" title="Nghe phát âm">🔊</button>
+                <div class="vocab-content">
+                    <span class="vocab-word">Ordinary beings</span> <span class="vocab-ipa">/ˈɔːrdneri ˈbiːɪŋz/</span> <span class="vocab-type">(n)</span>: Phàm phu, người trần tục.
+                </div>
+            </li>
+            <li>
+                <button class="btn-speak" onclick="speakText('Karmic blessing')" title="Nghe phát âm">🔊</button>
+                <div class="vocab-content">
+                    <span class="vocab-word">Karmic blessing</span> <span class="vocab-ipa">/ˈkɑːrmɪk ˈblesɪŋ/</span> <span class="vocab-type">(n)</span>: Phúc duyên (từ kiếp trước).
+                </div>
+            </li>
+            <li>
+                <button class="btn-speak" onclick="speakText('Strive')" title="Nghe phát âm">🔊</button>
+                <div class="vocab-content">
+                    <span class="vocab-word">Strive</span> <span class="vocab-ipa">/straɪv/</span> <span class="vocab-type">(v)</span>: Ráng, cố gắng, nỗ lực hết sức.
+                </div>
+            </li>
+            <li>
+                <button class="btn-speak" onclick="speakText('Accumulate')" title="Nghe phát âm">🔊</button>
+                <div class="vocab-content">
+                    <span class="vocab-word">Accumulate</span> <span class="vocab-ipa">/əˈkjuːmjəleɪt/</span> <span class="vocab-type">(v)</span>: Tích lũy, làm (công đức).
+                </div>
+            </li>
+            <li>
+                <button class="btn-speak" onclick="speakText('Restrain')" title="Nghe phát âm">🔊</button>
+                <div class="vocab-content">
+                    <span class="vocab-word">Restrain</span> <span class="vocab-ipa">/rɪˈstreɪn/</span> <span class="vocab-type">(v)</span>: Kiềm chế, dằn bớt.
+                </div>
+            </li>
+            <li>
+                <button class="btn-speak" onclick="speakText('Burst into tears')" title="Nghe phát âm">🔊</button>
+                <div class="vocab-content">
+                    <span class="vocab-word">Burst into tears</span> <span class="vocab-ipa">/bɜːrst ˈɪntə tɪrz/</span> <span class="vocab-type">(idiom)</span>: Khóc òa lên.
+                </div>
+            </li>
+            <li>
+                <button class="btn-speak" onclick="speakText('Enlightenment')" title="Nghe phát âm">🔊</button>
+                <div class="vocab-content">
+                    <span class="vocab-word">Enlightenment</span> <span class="vocab-ipa">/ɪnˈlaɪtnmənt/</span> <span class="vocab-type">(n)</span>: Sự giác ngộ.
+                </div>
+            </li>
+            <li>
+                <button class="btn-speak" onclick="speakText('Spirituality')" title="Nghe phát âm">🔊</button>
+                <div class="vocab-content">
+                    <span class="vocab-word">Spirituality</span> <span class="vocab-ipa">/ˌspɪrɪtʃuˈæləti/</span> <span class="vocab-type">(n)</span>: Tâm linh.
+                </div>
+            </li>
+        </ul>
+    </div>
+
+    <button class="btn-toggle" onclick="toggleSection('grammar')">🌿 Hiển thị Cấu trúc & Ví dụ (Theme: Nature)</button>
+    <div id="grammar" class="hidden-content">
+        <ul class="grammar-list">
+            <li>
+                <span class="grammar-structure">1. It turns out that + Clause</span>
+                <em>Té ra là... / Hóa ra là... (Diễn tả một sự thật bất ngờ được nhận ra sau một thời gian).</em>
+                <div class="example-box">
+                    <button class="btn-speak" onclick="speakText('It turns out that the majestic mountain we saw was actually a dormant volcano.')" title="Nghe phát âm">🔊</button>
+                    <span class="example-en">It turns out that the majestic mountain we saw was actually a dormant volcano.</span><br>
+                    <span class="example-vi">Dịch: Hóa ra ngọn núi hùng vĩ mà chúng tôi nhìn thấy thực chất là một ngọn núi lửa đang ngủ quên.</span>
+                </div>
+            </li>
+            <li>
+                <span class="grammar-structure">2. Because of + Noun Phrase, Clause</span>
+                <em>Bởi vì... (Dùng cụm danh từ thay vì một mệnh đề đầy đủ như "Because").</em>
+                <div class="example-box">
+                    <button class="btn-speak" onclick="speakText('Because of the heavy rain, the river overflowed its banks and flooded the valley.')" title="Nghe phát âm">🔊</button>
+                    <span class="example-en">Because of the heavy rain, the river overflowed its banks and flooded the valley.</span><br>
+                    <span class="example-vi">Dịch: Bởi vì cơn mưa lớn, con sông đã tràn bờ và làm ngập lụt cả thung lũng.</span>
+                </div>
+            </li>
+            <li>
+                <span class="grammar-structure">3. Strive to + Verb (infinitive)</span>
+                <em>Cố gắng, nỗ lực làm điều gì đó (mang sắc thái nỗ lực mạnh mẽ hơn "try").</em>
+                <div class="example-box">
+                    <button class="btn-speak" onclick="speakText('Environmentalists strive to protect natural habitats from being destroyed.')" title="Nghe phát âm">🔊</button>
+                    <span class="example-en">Environmentalists strive to protect natural habitats from being destroyed.</span><br>
+                    <span class="example-vi">Dịch: Các nhà môi trường học nỗ lực hết sức để bảo vệ môi trường sống tự nhiên khỏi bị phá hủy.</span>
+                </div>
+            </li>
+            <li>
+                <span class="grammar-structure">4. Burst into + Noun (song/tears/flames)</span>
+                <em>Bật ra, òa lên, bùng lên (một cách bất ngờ).</em>
+                <div class="example-box">
+                    <button class="btn-speak" onclick="speakText('As the sun rose over the horizon, the forest birds burst into a joyful song.')" title="Nghe phát âm">🔊</button>
+                    <span class="example-en">As the sun rose over the horizon, the forest birds burst into a joyful song.</span><br>
+                    <span class="example-vi">Dịch: Khi mặt trời mọc qua đường chân trời, bầy chim rừng òa lên hót vang đầy niềm vui.</span>
+                </div>
+            </li>
+            <li>
+                <span class="grammar-structure">5. Not yet able to + Verb</span>
+                <em>Chưa thể làm gì (mang hàm ý trong tương lai có thể làm được).</em>
+                <div class="example-box">
+                    <button class="btn-speak" onclick="speakText('The young eagle is not yet able to fly long distances, but it is practicing every day.')" title="Nghe phát âm">🔊</button>
+                    <span class="example-en">The young eagle is not yet able to fly long distances, but it is practicing every day.</span><br>
+                    <span class="example-vi">Dịch: Chú đại bàng non chưa thể bay những quãng đường dài, nhưng nó đang tập luyện mỗi ngày.</span>
+                </div>
+            </li>
+        </ul>
+    </div>
+
+</div>
+
+<script>
+    // Hàm ẩn/hiện nội dung
+    function toggleSection(sectionId) {
+        var content = document.getElementById(sectionId);
+        var btn = event.currentTarget;
+
+        if (content.style.display === "block") {
+            content.style.display = "none";
+            btn.classList.remove("active");
+        } else {
+            content.style.display = "block";
+            btn.classList.add("active");
+        }
+    }
+
+    // Hàm phát âm tiếng Anh sử dụng Web Speech API
+    function speakText(text) {
+        if ('speechSynthesis' in window) {
+            window.speechSynthesis.cancel();
+            
+            var msg = new SpeechSynthesisUtterance();
+            msg.text = text;
+            msg.lang = 'en-US'; 
+            msg.rate = 0.9; 
+            msg.pitch = 1; 
+            
+            window.speechSynthesis.speak(msg);
+        } else {
+            alert("Rất tiếc, trình duyệt của bạn không hỗ trợ tính năng phát âm (Web Speech API). Hãy thử dùng Google Chrome hoặc Safari nhé!");
+        }
+    }
+</script>
+
+</body>
+</html>
